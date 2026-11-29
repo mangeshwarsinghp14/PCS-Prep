@@ -5,7 +5,7 @@ Collected twice a day by the repository's own updater (no AI): official releases
 | Month | Items | ★★★ | Quiz |
 |---|---|---|---|
 | [December 2026](2026-12.md) | 1 | 0 | 0 |
-| [November 2026](2026-11.md) | 631 | 50 | 313 |
+| [November 2026](2026-11.md) | 650 | 50 | 320 |
 
 ## Facts that change (auto-checked 29 Nov 2026)
 
