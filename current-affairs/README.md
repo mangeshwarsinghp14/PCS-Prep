@@ -4,10 +4,10 @@ Collected twice a day by the repository's own updater (no AI): official releases
 
 | Month | Items | ★★★ | Quiz |
 |---|---|---|---|
-| [December 2026](2026-12.md) | 2 | 0 | 0 |
-| [November 2026](2026-11.md) | 691 | 53 | 341 |
+| [December 2026](2026-12.md) | 49 | 3 | 19 |
+| [November 2026](2026-11.md) | 697 | 53 | 345 |
 
-## Facts that change (auto-checked 1 Dec 2026)
+## Facts that change (auto-checked 2 Dec 2026)
 
 | Post | Holder | Since |
 |---|---|---|
