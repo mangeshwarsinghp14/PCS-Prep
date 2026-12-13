@@ -87,8 +87,11 @@ async function pibEnglish(hindiLink) {
   const sub = strip(unent((html.match(/id="ltrSubtitlee" value="([^"]*)"/) || [])[1] || "")).split("\n").map(s => s.trim()).filter(s => s.length > 25);
   const body = strip(unent((html.match(/id="ltrDescriptionn" value="([^"]*)"/) || [])[1] || ""));
   const ministry = clean((html.match(/MinistryNameSubhead[^>]*>([\s\S]*?)<\/div>/) || [])[1] || "");
-  const dm = html.match(/(\d{1,2}) (JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)[A-Z]* (20\d\d)/i);
-  const date = dm ? isoDate(`${dm[1]} ${dm[2]} ${dm[3]} 12:00 UTC`) : today;
+  // the release's own "Posted On" date; a date inside the text (a summit in 2027, a 2029 target) is not the release date
+  const D = "(\\d{1,2}) (JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)[A-Z]* (20\\d\\d)";
+  const dm = html.match(new RegExp("Posted\\s*On\\s*:?\\s*(?:<[^>]*>\\s*)*" + D, "i")) || html.match(new RegExp(D, "i"));
+  let date = dm ? isoDate(`${dm[1]} ${dm[2]} ${dm[3]} 12:00 UTC`) : today;
+  if (date > today) date = today;
   if (!title || !isEnglish(title)) return { skip: true };
   return { title, sub, body, ministry, date, link: `https://pib.gov.in/PressReleasePage.aspx?PRID=${ep}` };
 }
@@ -204,6 +207,10 @@ for (const c of cand) {
   if (twin) { if (mergeInto(twin, it)) status.merged++; continue; }
   known.add(it.id); fresh.push(it);
 }
+
+// ---- items once saved with a date in the future (a date read from inside the text) get the date in their id, or today ----
+for (const x of feed.items) if (x.auto && !x.fact && x.date > today) { const d = (String(x.id).match(/^auto-(\d{4}-\d{2}-\d{2})-/) || [])[1]; x.date = d && d <= today ? d : today; }
+try { for (const a of fs.readdirSync(P("archive"))) if (/^\d{4}-\d{2}\.json$/.test(a) && a.slice(0, 7) > today.slice(0, 7)) fs.unlinkSync(P("archive/" + a)); } catch { /* no archive yet */ }
 
 // ---- clean older auto items with today's rules (politics, crime, routine, duplicates) ----
 function tidy(list) {

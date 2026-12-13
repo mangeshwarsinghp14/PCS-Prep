@@ -31,3 +31,17 @@ Yes. The repository is public, so GitHub Actions minutes on standard runners and
 - ppsc.gov.in usually refuses connections from GitHub's servers, so the PPSC watch relies on news reports; always confirm on ppsc.gov.in.
 - News items carry the headline, related headlines and the source link (newspapers don't allow their full text to be copied); PIB and RBI items are summarised from the full official text.
 - Office holders start from a hand-checked list; new appointments are picked up from headlines that agree. If two reports disagree, nothing changes until they agree.
+
+## Version 3 (branch garcha-best-v1, 13 Dec 2026)
+
+What changed:
+- **Service chiefs corrected.** The updater had wrongly recorded Air Chief Marshal Ashutosh Dixit as Army chief (1 Nov) and then General Dhiraj Seth as "taking charge again" (27 Nov). Checked against PIB and The Hindu: Dhiraj Seth has been Army chief since 30 Jun 2026; Ashutosh Dixit became the 29th Chief of the Air Staff on 31 Oct 2026. A one-off correction in `garcha_facts.mjs` (id `2026-12-coas-dixit`) fixes `facts.json`, removes the two wrong feed items and quiz questions, and adds the correct Air chief item.
+- **Chief of the Air Staff is now tracked**, listed right after the Army chief.
+- **Guards against mix-ups.** A headline is matched to the post named earliest in it; a person who already holds another tracked post, or a flip back to the previous holder, is accepted only from an official source (PIB/government); claims dated before the current holder's start date are ignored.
+- **Future-dated news fixed.** `garcha_feed.mjs` now reads the PIB "Posted On" date, never accepts a date after today, repairs items already saved with future dates, and deletes archive months that are in the future (the old 2027-09 and 2029-12 files).
+
+After merge: the auto-update workflow runs on push to main (it watches `updater/**`) and applies the fixes to the gh-pages data by itself. No manual edit of gh-pages is needed.
+
+Tests: `node tests/pcs_facts_test.mjs` (needs a gh-pages checkout at `../pcs-gh` or `SITE_DIR=`). Network calls are mocked.
+
+Still open: GDP growth, promised above, is never written because its source pattern hasn't matched any page.

@@ -1,8 +1,9 @@
 // PCS Prep — garcha_facts.mjs
 // Keeps "facts that change" up to date with no AI:
-//  • who holds key posts (RBI Governor, CJI, CEC, Army chief, Punjab CM/Governor, …) — starts from a list checked by hand
-//    on 15 Nov 2026, then watches headlines; a change is accepted only when two different outlets (or one official source)
-//    report the same name taking charge;
+//  • who holds key posts (RBI Governor, CJI, CEC, the three service chiefs, Punjab CM/Governor, …) — starts from a list
+//    checked by hand (15 Nov 2026; service chiefs re-checked 13 Dec 2026), then watches headlines; a change is accepted only
+//    when two different outlets (or one official source) report the same name taking charge. Without an official source it
+//    is also refused when the person already holds another tracked post, or is the person who held this post just before;
 //  • policy rates from RBI's own MPC resolution; CPI inflation and quarterly GDP from headlines that agree.
 // Each accepted change is added to the news feed as a "Fact update" item with a quiz question.
 // Usage: node garcha_facts.mjs <site folder>
@@ -28,7 +29,8 @@ const BASE = [
   { k: "rbi", post: "Governor, Reserve Bank of India", name: "Sanjay Malhotra", since: "2024-12-11", re: /\b(rbi|reserve bank)('s)? governor\b|\bgovernor of (the )?(rbi|reserve bank)\b/i },
   { k: "niti", post: "Vice-Chairperson, NITI Aayog", name: "Ashok Kumar Lahiri", since: "2026-04", re: /\bniti aayog vice[- ]?chair(man|person)?\b|\bvice[- ]?chair(man|person)? of niti aayog\b/i },
   { k: "cds", post: "Chief of Defence Staff", name: "N. S. Raja Subramani", since: "2026", re: /\bchief of defence staff\b|\bcds\b/i },
-  { k: "coas", post: "Chief of the Army Staff", name: "Dhiraj Seth", since: "2026", re: /\barmy chief\b|\bchief of (the )?army staff\b|\bcoas\b/i },
+  { k: "coas", post: "Chief of the Army Staff", name: "Dhiraj Seth", since: "2026-06-30", re: /\barmy chief\b|\bchief of (the )?army staff\b|\bcoas\b/i },
+  { k: "cas", post: "Chief of the Air Staff", name: "Ashutosh Dixit", since: "2026-10-31", re: /\bair chief\b|\bchief of (the )?air staff\b|\b(iaf|air force) chief\b/i },
   { k: "cns", post: "Chief of the Naval Staff", name: "Krishna Swaminathan", since: "2026", re: /\bnavy chief\b|\bchief of (the )?naval staff\b/i },
   { k: "pbcm", post: "Chief Minister of Punjab", name: "Bhagwant Mann", since: "2022-03-16", re: /\b(punjab (chief minister|cm)|chief minister of punjab)\b/i },
   { k: "pbgov", post: "Governor of Punjab & Administrator, Chandigarh", name: "Gulab Chand Kataria", since: "2024-07-31", re: /\b(punjab governor|governor of punjab)\b/i },
@@ -43,7 +45,11 @@ const RATES0 = [
 
 const facts = readJSON("facts.json", null) || { posts: BASE.map(({ re, ...b }) => ({ ...b, src: "checked by hand" })), rates: RATES0, changes: [], seen: {} };
 facts.seen = facts.seen || {};
-for (const b of BASE) if (!facts.posts.find(p => p.k === b.k)) { const { re, ...x } = b; facts.posts.push({ ...x, src: "checked by hand" }); }
+BASE.forEach((b, i) => { // a post added to the list later goes in its place, next to the post before it
+  if (facts.posts.find(p => p.k === b.k)) return;
+  const { re, ...x } = b; const after = i ? facts.posts.findIndex(p => p.k === BASE[i - 1].k) : -1;
+  facts.posts.splice(after >= 0 ? after + 1 : facts.posts.length, 0, { ...x, src: "checked by hand" });
+});
 
 // ---- inputs: the news feed + two appointment searches + RBI press releases ----
 const G = "https://news.google.com/rss/search?hl=en-IN&gl=IN&ceid=IN:en&q=";
@@ -75,6 +81,33 @@ const PAT2 = new RegExp(`^(?:Centre|Govt|Government|President|Cabinet|ACC|Murmu)
 const NOTNAME = /^(India|Indian|Centre|Government|Govt|Cabinet|President|PM|Modi|Punjab|Delhi|New|Next|The|Who|How|Why|Meet|Know|Army|Navy|Air|RBI|NITI|UN|Supreme|Chief|Union|Former|Senior)$/;
 const norm = s => s.toLowerCase().replace(/\b(gen|general|lt|lieutenant|adm|admiral|vice|air|chief|marshal|justice|dr|shri|smt|prof|mr|ms)\b\.?/g, "").replace(/[^a-z\s]/g, " ").replace(/\s+/g, " ").trim();
 const sameName = (a, b) => { const A = norm(a).split(" "), B = norm(b).split(" "); return A[A.length - 1] === B[B.length - 1] && A.some(w => w.length > 2 && B.includes(w) && w !== A[A.length - 1]) || norm(a) === norm(b); };
+// ---- one-off corrections: headlines about the new Air chief (31 Oct 2026) were read as Army-chief news ----
+const FIXES = [{ id: "2026-12-coas-dixit", k: "coas", name: "Dhiraj Seth", since: "2026-06-30", wrong: ["Ashutosh Dixit"],
+  add: { date: "2026-10-31", k: "cas", text: "Ashutosh Dixit took charge as Chief of the Air Staff (29th), succeeding Amar Preet Singh.", src: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2331212", name: "Ashutosh Dixit", prev: "Amar Preet Singh", post: "Chief of the Air Staff" } }];
+const fixChanges = [];
+facts.fixed = facts.fixed || {};
+for (const f of FIXES) {
+  if (facts.fixed[f.id]) continue;
+  const p = facts.posts.find(x => x.k === f.k);
+  if (p) { Object.assign(p, { name: f.name, since: f.since, src: "checked by hand" }); delete p.prev; delete p.next; }
+  const bad = c => c.k === f.k && f.wrong.some(w => sameName(w, c.name) || sameName(w, c.prev || ""));
+  facts.changes = (facts.changes || []).filter(c => !bad(c));
+  for (const n of f.wrong.concat(f.name)) delete facts.seen[f.k + "|" + n];
+  const badItem = x => x.fact && String(x.id).startsWith("fact-" + f.k + "-") && f.wrong.some(w => (x.title || "").includes(w));
+  const n0 = feed.items.length; feed.items = feed.items.filter(x => !badItem(x));
+  if (feed.items.length !== n0) fs.writeFileSync(P("feed.json"), JSON.stringify(feed));
+  let dropped = n0 - feed.items.length;
+  try {
+    for (const a of fs.readdirSync(P("archive")).filter(x => /^\d{4}-\d{2}\.json$/.test(x))) {
+      const arc = readJSON("archive/" + a, null); if (!arc || !Array.isArray(arc.items)) continue;
+      const m0 = arc.items.length; arc.items = arc.items.filter(x => !badItem(x));
+      if (arc.items.length !== m0) { dropped += m0 - arc.items.length; fs.writeFileSync(P("archive/" + a), JSON.stringify(arc)); }
+    }
+  } catch { /* no archive folder yet */ }
+  if (f.add && !facts.seen[f.add.k + "|" + f.add.name]) fixChanges.push(f.add);
+  facts.fixed[f.id] = today; log.push(`correction ${f.id}: ${f.name} restored as ${p ? p.post : f.k}, ${dropped} wrong item(s) removed`);
+}
+
 const claims = {}; // key → {name, status, pubs:Set, official, date, link}
 for (const h of heads) {
   if (!h.t || h.date < new Date(now - 21 * 864e5).toISOString().slice(0, 10)) continue;
@@ -84,22 +117,29 @@ for (const h of heads) {
   else { const m2 = tt.match(PAT2); if (!m2) continue; name = m2[1].trim(); verb = "appointed"; rest = m2[2]; }
   const words = name.split(/\s+/); if (words.some(w => NOTNAME.test(w.replace(/[.'’]/g, "")))) continue;
   if (/\b(may|likely|could|frontrunner|probable|race|contender|candidates?|shortlist)\b/i.test(h.t)) continue;
-  for (const b of BASE) {
-    if (!b.re.test(rest)) continue;
+  // the post named first after the verb is the one taken ("takes charge as Air chief; army chief says …" is Air chief news)
+  let b = null, at = Infinity;
+  for (const x of BASE) { const mm = rest.match(x.re); if (mm && mm.index < at) { at = mm.index; b = x; } }
+  if (b) {
     if (b.k === "pbgov" && !/punjab/i.test(rest)) continue;
     const status = /charge|over|assume|sworn|oath|becomes|succeeds/.test(verb) ? "in" : "next";
     const key = b.k + "|" + status + "|" + norm(name);
     const c = claims[key] = claims[key] || { k: b.k, name, status, pubs: new Set(), official: false, date: h.date, link: h.link };
     c.pubs.add((h.pub || h.link) + "|" + h.t.toLowerCase()); c.official = c.official || h.official; if (h.date > c.date) { c.date = h.date; c.link = h.link; }
-    break;
   }
 }
-const changes = [];
+const changes = fixChanges.slice();
 for (const c of Object.values(claims)) {
   if (c.pubs.size < 2 && !c.official) continue;
   const p = facts.posts.find(x => x.k === c.k); if (!p) continue;
   if (c.status === "in") {
     if (sameName(p.name, c.name)) { if (p.next && sameName(p.next.name, c.name)) delete p.next; continue; }
+    if (/^\d{4}-\d{2}-\d{2}$/.test(p.since || "") && c.date < p.since) continue; // older news than the current holder
+    if (!c.official) {
+      if (p.prev && sameName(p.prev, c.name)) { log.push(`ignored: ${c.name} back as ${p.post} without an official source`); continue; }
+      const other = facts.posts.find(q => q.k !== c.k && sameName(q.name, c.name));
+      if (other) { log.push(`ignored: ${c.name} as ${p.post} (holds ${other.post}) without an official source`); continue; }
+    }
     const prev = p.name;
     Object.assign(p, { name: c.name, since: c.date, src: c.link, prev }); delete p.next; delete p.note;
     changes.push({ date: c.date, k: c.k, text: `${c.name} took charge as ${p.post}, succeeding ${prev}.`, src: c.link, name: c.name, prev, post: p.post });
