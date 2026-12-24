@@ -174,9 +174,9 @@
   "coas|Ashutosh Dixit": "2026-11-21",
   "coas|Dhiraj Seth": "2026-11-28"
  },
- "checked": "2026-12-23T19:40:07.067Z",
+ "checked": "2026-12-24T07:31:03.211Z",
  "log": [
-  "appointment search ok",
+  "appointment search failed: HTTP 429",
   "appointment search ok",
   "RBI ok"
  ]
