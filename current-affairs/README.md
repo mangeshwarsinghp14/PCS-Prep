@@ -6,10 +6,11 @@ Collected twice a day by the repository's own updater (no AI): official releases
 |---|---|---|---|
 | [December 2029](2029-12.md) | 2 | 1 | 1 |
 | [September 2027](2027-09.md) | 1 | 0 | 0 |
-| [December 2026](2026-12.md) | 1169 | 79 | 629 |
+| [January 2027](2027-01.md) | 7 | 0 | 3 |
+| [December 2026](2026-12.md) | 1181 | 79 | 635 |
 | [November 2026](2026-11.md) | 698 | 53 | 347 |
 
-## Facts that change (auto-checked 31 Dec 2026)
+## Facts that change (auto-checked 1 Jan 2027)
 
 | Post | Holder | Since |
 |---|---|---|
