@@ -1,96 +1,96 @@
 {
- "run": "2027-01-01T08:29:34.765Z",
+ "run": "2027-01-01T20:54:05.869Z",
  "sources": [
   {
    "name": "PIB",
    "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
    "ok": true,
    "items": 20,
-   "taken": 7
+   "taken": 15
   },
   {
    "name": "RBI",
    "url": "https://www.rbi.org.in/pressreleases_rss.xml",
-   "ok": false,
-   "error": "HTTP 404",
-   "failsInRow": 1
+   "ok": true,
+   "items": 0,
+   "taken": 0
   },
   {
    "name": "news: Punjab government",
    "url": "https://news.google.com/rss/search?hl=en-IN&gl=IN&ceid=IN:en&q=Punjab%20government+when:3d",
    "ok": true,
    "items": 100,
-   "taken": 15
+   "taken": 14
   },
   {
    "name": "news: Punjab cabinet decision",
    "url": "https://news.google.com/rss/search?hl=en-IN&gl=IN&ceid=IN:en&q=Punjab%20cabinet%20decision+when:3d",
    "ok": true,
-   "items": 42,
-   "taken": 5
+   "items": 46,
+   "taken": 6
   },
   {
    "name": "news: Punjab Vidhan Sabha",
    "url": "https://news.google.com/rss/search?hl=en-IN&gl=IN&ceid=IN:en&q=Punjab%20Vidhan%20Sabha+when:3d",
-   "ok": true,
-   "items": 34,
-   "taken": 1
+   "ok": false,
+   "error": "HTTP 429",
+   "failsInRow": 1
   },
   {
    "name": "news: Punjab scheme launched",
    "url": "https://news.google.com/rss/search?hl=en-IN&gl=IN&ceid=IN:en&q=Punjab%20scheme%20launched+when:3d",
    "ok": true,
-   "items": 59,
+   "items": 60,
    "taken": 4
   },
   {
    "name": "news: Punjab paddy OR stubble OR groundwater OR canal",
    "url": "https://news.google.com/rss/search?hl=en-IN&gl=IN&ceid=IN:en&q=Punjab%20paddy%20OR%20stubble%20OR%20groundwater%20OR%20canal+when:3d",
    "ok": true,
-   "items": 55,
-   "taken": 5
+   "items": 54,
+   "taken": 6
   },
   {
    "name": "news: Punjab economy OR budget OR GSDP",
    "url": "https://news.google.com/rss/search?hl=en-IN&gl=IN&ceid=IN:en&q=Punjab%20economy%20OR%20budget%20OR%20GSDP+when:3d",
    "ok": true,
-   "items": 63,
-   "taken": 7
+   "items": 61,
+   "taken": 2
   },
   {
    "name": "news: Chandigarh administration",
    "url": "https://news.google.com/rss/search?hl=en-IN&gl=IN&ceid=IN:en&q=Chandigarh%20administration+when:3d",
    "ok": true,
-   "items": 57,
+   "items": 56,
    "taken": 4
   },
   {
    "name": "news: Punjab heritage OR culture OR Sikh history",
    "url": "https://news.google.com/rss/search?hl=en-IN&gl=IN&ceid=IN:en&q=Punjab%20heritage%20OR%20culture%20OR%20Sikh%20history+when:3d",
    "ok": true,
-   "items": 50,
+   "items": 44,
    "taken": 0
   },
   {
    "name": "news: Union Cabinet approves",
    "url": "https://news.google.com/rss/search?hl=en-IN&gl=IN&ceid=IN:en&q=Union%20Cabinet%20approves+when:3d",
    "ok": true,
-   "items": 35,
-   "taken": 14
+   "items": 33,
+   "taken": 9
   },
   {
    "name": "news: Supreme Court verdict",
    "url": "https://news.google.com/rss/search?hl=en-IN&gl=IN&ceid=IN:en&q=Supreme%20Court%20verdict+when:3d",
    "ok": true,
    "items": 100,
-   "taken": 8
+   "taken": 9
   },
   {
    "name": "news: RBI policy",
    "url": "https://news.google.com/rss/search?hl=en-IN&gl=IN&ceid=IN:en&q=RBI%20policy+when:3d",
    "ok": true,
-   "items": 98,
-   "taken": 8
+   "items": 91,
+   "taken": 9
   },
   {
    "name": "news: ISRO OR DRDO launch",
@@ -103,43 +103,43 @@
    "name": "news: government launches scheme India",
    "url": "https://news.google.com/rss/search?hl=en-IN&gl=IN&ceid=IN:en&q=government%20launches%20scheme%20India+when:3d",
    "ok": true,
-   "items": 53,
+   "items": 44,
    "taken": 11
   },
   {
    "name": "news: NITI Aayog report",
    "url": "https://news.google.com/rss/search?hl=en-IN&gl=IN&ceid=IN:en&q=NITI%20Aayog%20report+when:3d",
    "ok": true,
-   "items": 31,
+   "items": 27,
    "taken": 0
   },
   {
    "name": "news: India ranks index report",
    "url": "https://news.google.com/rss/search?hl=en-IN&gl=IN&ceid=IN:en&q=India%20ranks%20index%20report+when:3d",
    "ok": true,
-   "items": 36,
+   "items": 30,
    "taken": 1
   },
   {
    "name": "news: GI tag OR Ramsar site OR tiger reserve India",
    "url": "https://news.google.com/rss/search?hl=en-IN&gl=IN&ceid=IN:en&q=GI%20tag%20OR%20Ramsar%20site%20OR%20tiger%20reserve%20India+when:3d",
    "ok": true,
-   "items": 1,
+   "items": 0,
    "taken": 0
   },
   {
    "name": "news: India signs agreement",
    "url": "https://news.google.com/rss/search?hl=en-IN&gl=IN&ceid=IN:en&q=India%20signs%20agreement+when:3d",
    "ok": true,
-   "items": 63,
+   "items": 62,
    "taken": 13
   },
   {
    "name": "news: India bilateral talks summit",
    "url": "https://news.google.com/rss/search?hl=en-IN&gl=IN&ceid=IN:en&q=India%20bilateral%20talks%20summit+when:3d",
    "ok": true,
-   "items": 27,
-   "taken": 7
+   "items": 35,
+   "taken": 6
   },
   {
    "name": "news: United Nations India",
@@ -149,12 +149,12 @@
    "taken": 2
   }
  ],
- "added": 21,
- "merged": 14,
- "dropped": 232,
+ "added": 25,
+ "merged": 15,
+ "dropped": 201,
  "kept": 400,
  "ppsc": "site unreachable (fetch failed); site unreachable (fetch failed); news ok",
- "quiz": 18,
+ "quiz": 19,
  "health": {
   "ok": true,
   "problems": []
