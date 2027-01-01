@@ -1,19 +1,19 @@
 {
- "run": "2026-12-31T20:34:52.025Z",
+ "run": "2027-01-01T08:29:34.765Z",
  "sources": [
   {
    "name": "PIB",
    "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
    "ok": true,
    "items": 20,
-   "taken": 15
+   "taken": 7
   },
   {
    "name": "RBI",
    "url": "https://www.rbi.org.in/pressreleases_rss.xml",
-   "ok": true,
-   "items": 10,
-   "taken": 0
+   "ok": false,
+   "error": "HTTP 404",
+   "failsInRow": 1
   },
   {
    "name": "news: Punjab government",
@@ -26,35 +26,35 @@
    "name": "news: Punjab cabinet decision",
    "url": "https://news.google.com/rss/search?hl=en-IN&gl=IN&ceid=IN:en&q=Punjab%20cabinet%20decision+when:3d",
    "ok": true,
-   "items": 43,
-   "taken": 4
+   "items": 42,
+   "taken": 5
   },
   {
    "name": "news: Punjab Vidhan Sabha",
    "url": "https://news.google.com/rss/search?hl=en-IN&gl=IN&ceid=IN:en&q=Punjab%20Vidhan%20Sabha+when:3d",
    "ok": true,
-   "items": 35,
-   "taken": 2
+   "items": 34,
+   "taken": 1
   },
   {
    "name": "news: Punjab scheme launched",
    "url": "https://news.google.com/rss/search?hl=en-IN&gl=IN&ceid=IN:en&q=Punjab%20scheme%20launched+when:3d",
    "ok": true,
-   "items": 60,
+   "items": 59,
    "taken": 4
   },
   {
    "name": "news: Punjab paddy OR stubble OR groundwater OR canal",
    "url": "https://news.google.com/rss/search?hl=en-IN&gl=IN&ceid=IN:en&q=Punjab%20paddy%20OR%20stubble%20OR%20groundwater%20OR%20canal+when:3d",
    "ok": true,
-   "items": 53,
-   "taken": 4
+   "items": 55,
+   "taken": 5
   },
   {
    "name": "news: Punjab economy OR budget OR GSDP",
    "url": "https://news.google.com/rss/search?hl=en-IN&gl=IN&ceid=IN:en&q=Punjab%20economy%20OR%20budget%20OR%20GSDP+when:3d",
    "ok": true,
-   "items": 55,
+   "items": 63,
    "taken": 7
   },
   {
@@ -62,13 +62,13 @@
    "url": "https://news.google.com/rss/search?hl=en-IN&gl=IN&ceid=IN:en&q=Chandigarh%20administration+when:3d",
    "ok": true,
    "items": 57,
-   "taken": 5
+   "taken": 4
   },
   {
    "name": "news: Punjab heritage OR culture OR Sikh history",
    "url": "https://news.google.com/rss/search?hl=en-IN&gl=IN&ceid=IN:en&q=Punjab%20heritage%20OR%20culture%20OR%20Sikh%20history+when:3d",
    "ok": true,
-   "items": 47,
+   "items": 50,
    "taken": 0
   },
   {
@@ -83,41 +83,41 @@
    "url": "https://news.google.com/rss/search?hl=en-IN&gl=IN&ceid=IN:en&q=Supreme%20Court%20verdict+when:3d",
    "ok": true,
    "items": 100,
-   "taken": 7
+   "taken": 8
   },
   {
    "name": "news: RBI policy",
    "url": "https://news.google.com/rss/search?hl=en-IN&gl=IN&ceid=IN:en&q=RBI%20policy+when:3d",
    "ok": true,
-   "items": 90,
-   "taken": 9
+   "items": 98,
+   "taken": 8
   },
   {
    "name": "news: ISRO OR DRDO launch",
    "url": "https://news.google.com/rss/search?hl=en-IN&gl=IN&ceid=IN:en&q=ISRO%20OR%20DRDO%20launch+when:3d",
    "ok": true,
-   "items": 53,
+   "items": 46,
    "taken": 3
   },
   {
    "name": "news: government launches scheme India",
    "url": "https://news.google.com/rss/search?hl=en-IN&gl=IN&ceid=IN:en&q=government%20launches%20scheme%20India+when:3d",
    "ok": true,
-   "items": 52,
-   "taken": 8
+   "items": 53,
+   "taken": 11
   },
   {
    "name": "news: NITI Aayog report",
    "url": "https://news.google.com/rss/search?hl=en-IN&gl=IN&ceid=IN:en&q=NITI%20Aayog%20report+when:3d",
    "ok": true,
-   "items": 30,
+   "items": 31,
    "taken": 0
   },
   {
    "name": "news: India ranks index report",
    "url": "https://news.google.com/rss/search?hl=en-IN&gl=IN&ceid=IN:en&q=India%20ranks%20index%20report+when:3d",
    "ok": true,
-   "items": 39,
+   "items": 36,
    "taken": 1
   },
   {
@@ -131,30 +131,30 @@
    "name": "news: India signs agreement",
    "url": "https://news.google.com/rss/search?hl=en-IN&gl=IN&ceid=IN:en&q=India%20signs%20agreement+when:3d",
    "ok": true,
-   "items": 61,
-   "taken": 11
+   "items": 63,
+   "taken": 13
   },
   {
    "name": "news: India bilateral talks summit",
    "url": "https://news.google.com/rss/search?hl=en-IN&gl=IN&ceid=IN:en&q=India%20bilateral%20talks%20summit+when:3d",
    "ok": true,
    "items": 27,
-   "taken": 6
+   "taken": 7
   },
   {
    "name": "news: United Nations India",
    "url": "https://news.google.com/rss/search?hl=en-IN&gl=IN&ceid=IN:en&q=United%20Nations%20India+when:3d",
    "ok": true,
-   "items": 42,
-   "taken": 1
+   "items": 44,
+   "taken": 2
   }
  ],
- "added": 26,
- "merged": 15,
- "dropped": 242,
+ "added": 21,
+ "merged": 14,
+ "dropped": 232,
  "kept": 400,
  "ppsc": "site unreachable (fetch failed); site unreachable (fetch failed); news ok",
- "quiz": 22,
+ "quiz": 18,
  "health": {
   "ok": true,
   "problems": []
