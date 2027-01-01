@@ -6,8 +6,8 @@ Collected twice a day by the repository's own updater (no AI): official releases
 |---|---|---|---|
 | [December 2029](2029-12.md) | 2 | 1 | 1 |
 | [September 2027](2027-09.md) | 1 | 0 | 0 |
-| [January 2027](2027-01.md) | 7 | 0 | 3 |
-| [December 2026](2026-12.md) | 1181 | 79 | 635 |
+| [January 2027](2027-01.md) | 30 | 2 | 14 |
+| [December 2026](2026-12.md) | 1186 | 80 | 637 |
 | [November 2026](2026-11.md) | 698 | 53 | 347 |
 
 ## Facts that change (auto-checked 1 Jan 2027)
